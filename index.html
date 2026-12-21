@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charles Leclerc — Formula 1 Pilotu</title>
+  <meta name="description" content="Monakolu Formula 1 pilotu Charles Leclerc'in kariyeri, başarıları, zaman çizelgesi ve müzik çalışmaları." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+
+  <!-- Google Fonts: Barlow Condensed & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===========================
+       1. TASARIM SİSTEMİ (TOKENS)
+       =========================== */
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FBF9F5;
+      --surface-alt: #EFECE5;
+      --text: #141416;
+      --text-muted: #52525B;
+      --red: #C8102E;
+      --red-soft: rgba(200, 16, 46, 0.08);
+      --gold: #B8924A;
+      --border: rgba(20, 20, 22, 0.16);
+      --header-bg: rgba(246, 244, 239, 0.92);
+      --footer-bg: #141416;
+      --footer-text: #F6F4EF;
+      --footer-muted: #A1A1AA;
+
+      --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+      --container-max: 1160px;
+      --header-h: 72px;
+      --transition: 0.25s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141416;
+      --surface: #1E1E22;
+      --surface-alt: #26262B;
+      --text: #F6F4EF;
+      --text-muted: #A1A1AA;
+      --red: #E02843;
+      --red-soft: rgba(224, 40, 67, 0.14);
+      --gold: #D4AF6A;
+      --border: rgba(246, 244, 239, 0.16);
+      --header-bg: rgba(20, 20, 22, 0.92);
+      --footer-bg: #0D0D0F;
+    }
+
+    /* ===========================
+       2. TEMEL SIFIRLAMA & ERİŞİLEBİLİRLİK
+       =========================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Klavye Kullanıcıları İçin "İçeriğe Geç" Bağlantısı */
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 999;
+      padding: 10px 18px;
+      background-color: var(--red);
+      color: #F6F4EF;
+      border: 2px solid var(--gold);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: translateY(-200%);
+      transition: transform 0.18s ease;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      transform: translateY(0);
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    main:focus {
+      outline: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .section {
+      padding-block: 76px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 2.5vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .section-title .num {
+      color: var(--red);
+      margin-right: 6px;
+    }
+
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background-color: var(--gold);
+      opacity: 0.85;
+    }
+
+    /* ===========================
+       3. SABİT ÜST MENÜ & İLERLEME ÇUBUĞU
+       =========================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--gold) 100%);
+      pointer-events: none;
+      z-index: 101;
+      transition: width 0.06s linear;
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      border: 1px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding-block: 4px;
+      position: relative;
+      white-space: nowrap;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--red);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn,
+    .theme-btn,
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .lang-btn {
+      padding-inline: 10px;
+      gap: 4px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .lang-btn .lang-sep {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .lang-btn .lang-opt {
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .lang-btn .lang-opt.active {
+      color: var(--red);
+    }
+
+    .theme-btn,
+    .menu-btn {
+      width: 38px;
+      font-size: 1rem;
+    }
+
+    .lang-btn:hover,
+    .theme-btn:hover,
+    .menu-btn:hover {
+      border-color: var(--gold);
+      color: var(--red);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Mobil Açılır Menü */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 auto 0;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--gold);
+      padding: 20px 24px 24px;
+      z-index: 99;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding-block: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--red);
+    }
+
+    /* ===========================
+       4. ANA SAYFA (HERO)
+       =========================== */
+    .hero {
+      position: relative;
+      padding-block: 64px 72px;
+      background-color: var(--bg);
+    }
+
+    .hero-frame {
+      position: relative;
+      border: 1px solid var(--border);
+      background-color: #F6F4EF;
+      overflow: hidden;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      z-index: 1;
+      transition: filter var(--transition);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        90deg,
+        rgba(246, 244, 239, 0.96) 0%,
+        rgba(246, 244, 239, 0.90) 38%,
+        rgba(246, 244, 239, 0.30) 64%,
+        rgba(246, 244, 239, 0.0) 100%
+      );
+      transition: background var(--transition);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 560px;
+      padding: 48px 40px;
+      color: #141416;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C8102E;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.85rem, 6vw, 4.75rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #141416;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.98rem, 1.3vw, 1.06rem);
+      line-height: 1.6;
+      color: #27272A;
+      max-width: 48ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-top: 16px;
+      border-top: 1px solid #B8924A;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #141416;
+    }
+
+    .hero-meta span strong {
+      color: #52525B;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* ===========================
+       5. 01 / HAKKINDA
+       =========================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .avatar-card {
+      border: 1px solid var(--gold);
+      background-color: #F6F4EF;
+      padding: 8px;
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .avatar-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      transition: filter var(--transition);
+    }
+
+    .avatar-caption {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #52525B;
+      text-align: center;
+      transition: color var(--transition);
+    }
+
+    .about-body p {
+      max-width: 65ch;
+      font-size: 1.03rem;
+      line-height: 1.72;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      background-color: var(--surface);
+      padding: 24px 20px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding-inline: 8px;
+    }
+
+    .stat-item:not(:last-child) {
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-num {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    /* ===========================
+       6. 02 / BAŞARILAR
+       =========================== */
+    .achievements-banner {
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      background-color: #F6F4EF;
+      margin-bottom: 28px;
+      overflow: hidden;
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .achievements-banner img {
+      width: 100%;
+      aspect-ratio: 16 / 6.2;
+      object-fit: cover;
+      object-position: center;
+      transition: filter var(--transition);
+    }
+
+    /* ===========================
+       KOYU TEMA GÖRSEL UYUMU
+       =========================== */
+    [data-theme="dark"] .hero-frame,
+    [data-theme="dark"] .avatar-card,
+    [data-theme="dark"] .achievements-banner {
+      background-color: #1E1E22;
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="dark"] .achievements-banner {
+      border-top: 2px solid var(--gold);
+    }
+
+    [data-theme="dark"] .hero-frame img,
+    [data-theme="dark"] .avatar-card img,
+    [data-theme="dark"] .achievements-banner img {
+      filter: brightness(0.93) contrast(1.03);
+    }
+
+    [data-theme="dark"] .hero-scrim {
+      background: linear-gradient(
+        90deg,
+        rgba(232, 229, 222, 0.95) 0%,
+        rgba(232, 229, 222, 0.88) 38%,
+        rgba(232, 229, 222, 0.25) 64%,
+        rgba(232, 229, 222, 0.0) 100%
+      );
+    }
+
+    [data-theme="dark"] .avatar-caption {
+      color: var(--gold);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .card-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--red);
+      color: #F6F4EF;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .card-text {
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+    }
+
+    /* Öne çıkarılmış tam genişlikte Dreamers EP kartı */
+    .card-featured {
+      grid-column: 1 / -1;
+      border-left: 4px solid var(--gold);
+      background-color: var(--surface);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px 28px;
+      align-items: center;
+    }
+
+    .card-featured .featured-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 150px;
+    }
+
+    .card-featured .featured-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ===========================
+       7. 03 / ZAMAN ÇİZELGESİ
+       =========================== */
+    .timeline {
+      position: relative;
+      max-width: 960px;
+      margin-inline: auto;
+      padding-block: 12px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, var(--gold) 0%, var(--red) 50%, var(--gold) 100%);
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding-block: 14px;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      padding-right: 40px;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      padding-left: 40px;
+      text-align: left;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--red);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--gold);
+      z-index: 2;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -7px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -7px;
+    }
+
+    .timeline-year {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    /* ===========================
+       8. 04 / KAYNAKÇA
+       =========================== */
+    .sources-list {
+      list-style: none;
+      counter-reset: src-counter;
+      border-top: 1px solid var(--border);
+    }
+
+    .sources-list li {
+      counter-increment: src-counter;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding-block: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sources-list li::before {
+      content: "0" counter(src-counter) ".";
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .source-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 14px;
+    }
+
+    .source-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .source-link {
+      font-size: 0.9rem;
+      color: var(--red);
+      word-break: break-all;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition);
+    }
+
+    .source-link:hover {
+      border-bottom-color: var(--red);
+    }
+
+    /* ===========================
+       9. ALTBİLGİ (FOOTER)
+       =========================== */
+    .site-footer {
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      border-top: 2px solid var(--gold);
+      padding-block: 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 0.85rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .footer-note {
+      color: var(--footer-muted);
+    }
+
+    /* ===========================
+       10. YUKARI ÇIK DÜĞMESİ
+       =========================== */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 95;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      font-size: 1.15rem;
+      line-height: 1;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity var(--transition), transform var(--transition), visibility var(--transition), border-color var(--transition), color var(--transition), background-color var(--transition);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--red);
+      border-color: var(--red);
+      color: #F6F4EF;
+    }
+
+    [data-theme="dark"] .back-to-top {
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Görünürlük Animasyonu */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+      .scroll-progress,
+      .skip-link {
+        transition: none;
+      }
+    }
+
+    /* ===========================
+       11. DUYARLI (RESPONSIVE) KURALLAR
+       =========================== */
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .avatar-card {
+        max-width: 240px;
+      }
+
+      .hero-bg {
+        object-position: 75% center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .section {
+        padding-block: 54px;
+      }
+
+      .hero {
+        padding-block: 28px 48px;
+      }
+
+      .hero-frame {
+        flex-direction: column;
+        min-height: auto;
+        background-color: #F6F4EF;
+      }
+
+      [data-theme="dark"] .hero-frame {
+        background-color: #E8E5DE;
+      }
+
+      .hero-bg {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        object-position: right center;
+        order: 2;
+      }
+
+      .hero-scrim {
+        display: none;
+      }
+
+      .hero-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 32px 20px 24px;
+        order: 1;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-featured {
+        grid-template-columns: 1fr;
+      }
+
+      .achievements-banner img {
+        aspect-ratio: 16 / 9;
+      }
+
+      /* Zaman Çizelgesi Mobilde Sola Yaslanır */
+      .timeline::before {
+        left: 16px;
+        transform: none;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(odd),
+      .timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding-left: 44px;
+        padding-right: 0;
+        text-align: left;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-dot,
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: 9px;
+        right: auto;
+      }
+
+      .stats-grid {
+        padding: 18px 10px;
+        gap: 8px;
+      }
+
+      .stat-num {
+        font-size: 2.1rem;
+      }
+
+      .stat-label {
+        font-size: 0.7rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        padding-inline: 16px;
+      }
+
+      .brand {
+        font-size: 1.3rem;
+        gap: 8px;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+      }
+
+      .lang-btn {
+        height: 36px;
+        padding-inline: 8px;
+        font-size: 0.85rem;
+      }
+
+      .theme-btn,
+      .menu-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .hero-title {
+        font-size: 2.6rem;
+      }
+
+      .sources-list li {
+        grid-template-columns: 34px minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- İÇERİĞE GEÇ BAĞLANTISI (KLAVYE ERİŞİLEBİLİRLİĞİ) -->
+  <a href="#mainContent" class="skip-link" data-i18n="skipToContent">İçeriğe geç</a>
+
+  <!-- ÜST MENÜ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#anasayfa" class="brand" id="brandLink" aria-label="Charles Leclerc Ana Sayfa">
+        <img src="images/logo.png" id="logoImg" alt="CL16 minimalist geometrik monogram logosu" />
+        <span>CL16</span>
+      </a>
+
+      <nav class="nav-wrap" id="desktopNav" aria-label="Ana navigasyon">
+        <ul class="nav-links">
+          <li><a href="#hakkinda" data-i18n="navAbout">Hakkında</a></li>
+          <li><a href="#basarilar" data-i18n="navAchievements">Başarılar</a></li>
+          <li><a href="#zaman-cizelgesi" data-i18n="navTimeline">Zaman Çizelgesi</a></li>
+          <li><a href="#kaynakca" data-i18n="navSources">Kaynakça</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="lang-btn" id="langToggle" aria-label="Dili İngilizceye çevir" title="TR / EN">
+            <span class="lang-opt active" data-lang-opt="tr">TR</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" data-lang-opt="en">EN</span>
+          </button>
+          <button type="button" class="theme-btn" id="themeToggle" aria-label="Koyu temaya geç" title="Açık / Koyu Tema">
+            <span id="themeIcon" aria-hidden="true">&#9790;</span>
+          </button>
+          <button type="button" class="menu-btn" id="menuToggle" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="mobileMenu">
+            <span aria-hidden="true">&#9776;</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- MOBİL MENÜ -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobil navigasyon">
+    <ul>
+      <li><a href="#hakkinda" data-i18n="mobAbout">01 / Hakkında</a></li>
+      <li><a href="#basarilar" data-i18n="mobAchievements">02 / Başarılar</a></li>
+      <li><a href="#zaman-cizelgesi" data-i18n="mobTimeline">03 / Zaman Çizelgesi</a></li>
+      <li><a href="#kaynakca" data-i18n="mobSources">04 / Kaynakça</a></li>
+    </ul>
+  </nav>
+
+  <main id="mainContent" tabindex="-1">
+    <!-- ANA SAYFA (HERO) -->
+    <section class="hero" id="anasayfa">
+      <div class="container">
+        <div class="hero-frame">
+          <img
+            src="images/hero.png"
+            id="heroImg"
+            alt="Monako sahil şeridi ve liman silüeti önünde virajı dönen stilize kırmızı Formula 1 yarış aracı illüstrasyonu"
+            class="hero-bg"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <span class="hero-eyebrow" data-i18n="heroEyebrow">2018–Günümüz &bull; Formula 1 Pilotu</span>
+            <h1 class="hero-title">Charles Leclerc</h1>
+            <p class="hero-lead" data-i18n="heroLead">
+              Monako'nun dar sokaklarından Formula 1'in en hızlı pistlerine uzanan Charles Leclerc, Scuderia Ferrari tarihinin akademiden yetişip doğrudan yarış koltuğuna oturan ilk pilotudur. Keskin sıralama turları hızı ve baskı altındaki soğukkanlı sürüşüyle modern dönemin öne çıkan isimleri arasında yer almaktadır.
+            </p>
+            <div class="hero-meta">
+              <span><strong data-i18n="metaTeamLabel">Takım:</strong> Scuderia Ferrari</span>
+              <span><strong data-i18n="metaCarLabel">Araç No:</strong> 16</span>
+              <span><strong data-i18n="metaBirthLabel">Doğum:</strong> <span data-i18n="metaBirthValue">16 Ekim 1997</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / HAKKINDA -->
+    <section class="section" id="hakkinda">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">01 /</span><span data-i18n="secAbout">Hakkında</span></h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-grid reveal">
+          <figure class="avatar-card">
+            <img
+              src="images/avatar.png"
+              id="avatarImg"
+              alt="Kırmızı yarış tulumu giyen ve elinde kaskını tutan Charles Leclerc'in minimalist editöryel vektör portresi"
+            />
+            <figcaption class="avatar-caption">Monte Carlo &bull; #16</figcaption>
+          </figure>
+
+          <div class="about-body">
+            <p data-i18n="aboutText">
+              16 Ekim 1997'de Monako'nun Monte Carlo kentinde dünyaya gelen Charles Leclerc, yarış tutkusuyla büyüyen bir ailenin ortanca çocuğudur. Eski bir Formula 3 pilotu olan babası Hervé Leclerc'in izinden giden sporcu, rekabetçi karting yarışlarına 2005'te yedi yaşındayken başladı. Kısa sürede yeteneğini kanıtlayarak 2005, 2006 ve 2008 yıllarında Fransa PACA şampiyonalarını kazandı. 2010'da Monaco Kart Cup'ta birinciliğe ulaşan Leclerc, 2011 yılında ise CIK-FIA Akademi Kupası ve Dünya Kupası zaferleriyle uluslararası alanda dikkat çekti. Gençlik yıllarında Fransız pilot Jules Bianchi'nin rehberliğinden büyük ölçüde etkilenen Leclerc, alt serilerde hızla yükselerek 2014'te tek koltuklu yarışlara geçti. Bu disiplinli yetişme süreci ve erken yaşta kazandığı karting deneyimi, onu Formula 1'in en prestijli koltuklarından birine taşıyacak sağlam bir temel oluşturdu.
+            </p>
+
+            <div class="stats-grid" id="statsGrid" aria-label="Kariyer İstatistikleri (2026 sezonu sonu itibarıyla)">
+              <div class="stat-item">
+                <span class="stat-num" data-target="9">9</span>
+                <span class="stat-label" data-i18n="statWins">Galibiyet</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num" data-target="27">27</span>
+                <span class="stat-label" data-i18n="statPoles">Pol Pozisyonu</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num" data-target="56">56</span>
+                <span class="stat-label" data-i18n="statPodiums">Podyum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / BAŞARILAR -->
+    <section class="section" id="basarilar">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">02 /</span><span data-i18n="secAchievements">Başarılar</span></h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <figure class="achievements-banner reveal">
+          <img
+            src="images/achievements.png"
+            id="achievementsImg"
+            alt="Solda kırmızı yarış kaskı ve damalı bayrak, ortada sıcak altın kupa silüeti, sağda piyano tuşlarından oluşan minimalist vektör illüstrasyon"
+          />
+        </figure>
+
+        <div class="cards-grid">
+          <article class="card reveal">
+            <span class="card-badge">2016–2017</span>
+            <h3 class="card-title" data-i18n="ach1Title">GP3 Series ve FIA Formula 2 Şampiyonlukları</h3>
+            <p class="card-text" data-i18n="ach1Text">
+              Ferrari Sürücü Akademisi'ne katıldığı 2016 yılında GP3 Series şampiyonluğunu kazandı. Ertesi yıl FIA Formula 2'de 7 galibiyet, 8 pol pozisyonu ve 10 podyum elde ederek en yakın rakibinin 72 puan önünde şampiyonluğa ulaştı ve FIA Yılın Çaylağı seçildi.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-badge">2019</span>
+            <h3 class="card-title" data-i18n="ach2Title">Belçika ve İtalya Grand Prix Zaferleri</h3>
+            <p class="card-text" data-i18n-html="ach2Text">
+              Scuderia Ferrari'deki ilk sezonunda Belçika Grand Prix'sini kazanarak hem ilk Formula 1 galibiyetini elde etti hem de Formula 1'de yarış kazanan ilk Monakolu pilot oldu. Bir hafta sonra Monza'daki İtalya Grand Prix'sini de kazanması, İtalyan basınında <em>il Predestinato</em> olarak anılmasını sağladı.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-badge">2022</span>
+            <h3 class="card-title" data-i18n="ach3Title">Formula 1 Dünya Şampiyonası İkinciliği</h3>
+            <p class="card-text" data-i18n="ach3Text">
+              Yeni teknik kuralların yürürlüğe girdiği 2022 sezonuna Bahreyn, Avustralya ve Avusturya zaferleriyle güçlü bir başlangıç yaptı. Sezon boyunca 11 podyum toplayan Leclerc, Dünya Pilotlar Şampiyonası'nı ikinci sırada tamamladı.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-badge">2024</span>
+            <h3 class="card-title" data-i18n="ach4Title">Tarihi Monako Grand Prix Zaferi</h3>
+            <p class="card-text" data-i18n="ach4Text">
+              Kendi ülkesinde düzenlenen Monako Grand Prix'sini kazanarak Formula 1 Dünya Şampiyonası döneminde kazanan ilk Monakolu pilot (1931 Louis Chiron'dan 93 yıl sonra) oldu. Aynı sezon İtalya ve ABD yarışlarını da kazanarak 13 podyumla kariyer rekoruna ulaştı.
+            </p>
+          </article>
+
+          <article class="card card-featured reveal">
+            <div class="featured-meta">
+              <span class="card-badge">2024</span>
+              <span class="featured-tag" data-i18n="ach5Tag">Öne Çıkan Yan Proje</span>
+            </div>
+            <div>
+              <h3 class="card-title" data-i18n-html="ach5Title">Müzik ve Piyano Projesi: <em>Dreamers</em> EP'si</h3>
+              <p class="card-text" data-i18n-html="ach5Text">
+                Yarış pistleri dışındaki en bilinen tutkularından biri olan piyanoya odaklanan Leclerc, 2023 ve 2024 yıllarında yarış hafta sonlarından esinlenen solo bestelerini yayınladı. Ardından Fransız piyanist Sofiane Pamart ile birlikte dört parçadan oluşan <em>Dreamers</em> adlı ortak EP çalışmasına imza attı.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / ZAMAN ÇİZELGESİ -->
+    <section class="section" id="zaman-cizelgesi">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">03 /</span><span data-i18n="secTimeline">Zaman Çizelgesi</span></h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">1997</span>
+            <p class="timeline-desc" data-i18n="tl1997">Monako'nun Monte Carlo kentinde 16 Ekim tarihinde doğdu.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2005</span>
+            <p class="timeline-desc" data-i18n="tl2005">Rekabetçi karting yarışlarına yedi yaşındayken başladı ve ilk Fransa PACA şampiyonluğunu kazandı.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2011</span>
+            <p class="timeline-desc" data-i18n="tl2011">CIK-FIA Akademi Kupası ve CIK-FIA Dünya Kupası'nı kazanarak genç yetenekler arasında öne çıktı.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2014</span>
+            <p class="timeline-desc" data-i18n="tl2014">Formula Renault serileriyle tek koltuklu yarış otomobillerine geçiş yaptı.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2016</span>
+            <p class="timeline-desc" data-i18n="tl2016">Ferrari Sürücü Akademisi'ne katıldı ve GP3 Series şampiyonu oldu.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2017</span>
+            <p class="timeline-desc" data-i18n="tl2017">FIA Formula 2 Şampiyonası'nı dominant bir performansla kazanarak FIA Yılın Çaylağı ödülünü aldı.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2018</span>
+            <p class="timeline-desc" data-i18n="tl2018">Avustralya Grand Prix'sinde Sauber takımıyla Formula 1 kariyerine başladı ve sezonu 39 puanla 13. sırada tamamladı.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2019</span>
+            <p class="timeline-desc" data-i18n="tl2019">Scuderia Ferrari'ye transfer oldu ve Belçika ile İtalya Grand Prix'lerinde ilk Formula 1 zaferlerini kazandı.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2022</span>
+            <p class="timeline-desc" data-i18n="tl2022">Formula 1 Dünya Pilotlar Şampiyonası'nı ikinci sırada tamamladı.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2024</span>
+            <p class="timeline-desc" data-i18n-html="tl2024">Monako Grand Prix'sini kazanarak Formula 1 Dünya Şampiyonası döneminde kazanan ilk Monakolu pilot (1931 Louis Chiron'dan 93 yıl sonra) oldu ve <em>Dreamers</em> EP'sini yayınladı.</p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2026</span>
+            <p class="timeline-desc" data-i18n="tl2026">Britanya Grand Prix'sini (Silverstone) kazanarak kariyerindeki 9. Grand Prix galibiyetine ulaştı.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / KAYNAKÇA -->
+    <section class="section" id="kaynakca">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">04 /</span><span data-i18n="secSources">Kaynakça</span></h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <ol class="sources-list reveal">
+          <li>
+            <div class="source-body">
+              <span class="source-name" data-i18n="src1">Formula 1 Resmi Web Sitesi — Charles Leclerc Driver Profile</span>
+              <a class="source-link" href="https://www.formula1.com/en/drivers/charles-leclerc" target="_blank" rel="noopener noreferrer">
+                https://www.formula1.com/en/drivers/charles-leclerc
+              </a>
+            </div>
+          </li>
+          <li>
+            <div class="source-body">
+              <span class="source-name" data-i18n="src2">Scuderia Ferrari Resmi Web Sitesi — Charles Leclerc</span>
+              <a class="source-link" href="https://www.ferrari.com/en-EN/formula1/charles-leclerc" target="_blank" rel="noopener noreferrer">
+                https://www.ferrari.com/en-EN/formula1/charles-leclerc
+              </a>
+            </div>
+          </li>
+          <li>
+            <div class="source-body">
+              <span class="source-name" data-i18n="src3">Charles Leclerc Resmi Web Sitesi</span>
+              <a class="source-link" href="https://charlesleclerc.com/en/" target="_blank" rel="noopener noreferrer">
+                https://charlesleclerc.com/en/
+              </a>
+            </div>
+          </li>
+          <li>
+            <div class="source-body">
+              <span class="source-name" data-i18n="src4">StatsF1 — Charles Leclerc Podiums</span>
+              <a class="source-link" href="https://www.statsf1.com/en/charles-leclerc/podium.aspx" target="_blank" rel="noopener noreferrer">
+                https://www.statsf1.com/en/charles-leclerc/podium.aspx
+              </a>
+            </div>
+          </li>
+          <li>
+            <div class="source-body">
+              <span class="source-name" data-i18n="src5">Sofiane Pamart Resmi Web Sitesi — Dreamers (Charles Leclerc &amp; Sofiane Pamart)</span>
+              <a class="source-link" href="https://www.sofianepamart.com/pages/charles-leclerc" target="_blank" rel="noopener noreferrer">
+                https://www.sofianepamart.com/pages/charles-leclerc
+              </a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ALTBİLGİ (FOOTER) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">CL16 &bull; Charles Leclerc</span>
+      <span class="footer-note" data-i18n="footerNote">İstanbul Üniversitesi — Eğitim Amaçlı Final Projesi</span>
+    </div>
+  </footer>
+
+  <!-- YUKARI ÇIK DÜĞMESİ -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Yukarı çık"
+    title="Yukarı çık"
+  >
+    <span aria-hidden="true">&#8593;</span>
+  </button>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const langToggle = document.getElementById('langToggle');
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const sections = document.querySelectorAll('main section[id]');
+      const metaDesc = document.querySelector('meta[name="description"]');
+      const scrollProgress = document.getElementById('scrollProgress');
+      const backToTop = document.getElementById('backToTop');
+      const statsGrid = document.getElementById('statsGrid');
+      const statNumbers = document.querySelectorAll('.stat-num[data-target]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const I18N = {
+        tr: {
+          pageTitle: 'Charles Leclerc — Formula 1 Pilotu',
+          pageDesc: "Monakolu Formula 1 pilotu Charles Leclerc'in kariyeri, başarıları, zaman çizelgesi ve müzik çalışmaları.",
+          skipToContent: 'İçeriğe geç',
+          navAbout: 'Hakkında',
+          navAchievements: 'Başarılar',
+          navTimeline: 'Zaman Çizelgesi',
+          navSources: 'Kaynakça',
+          mobAbout: '01 / Hakkında',
+          mobAchievements: '02 / Başarılar',
+          mobTimeline: '03 / Zaman Çizelgesi',
+          mobSources: '04 / Kaynakça',
+          heroEyebrow: '2018–Günümüz • Formula 1 Pilotu',
+          heroLead: "Monako'nun dar sokaklarından Formula 1'in en hızlı pistlerine uzanan Charles Leclerc, Scuderia Ferrari tarihinin akademiden yetişip doğrudan yarış koltuğuna oturan ilk pilotudur. Keskin sıralama turları hızı ve baskı altındaki soğukkanlı sürüşüyle modern dönemin öne çıkan isimleri arasında yer almaktadır.",
+          metaTeamLabel: 'Takım:',
+          metaCarLabel: 'Araç No:',
+          metaBirthLabel: 'Doğum:',
+          metaBirthValue: '16 Ekim 1997',
+          secAbout: 'Hakkında',
+          aboutText: "16 Ekim 1997'de Monako'nun Monte Carlo kentinde dünyaya gelen Charles Leclerc, yarış tutkusuyla büyüyen bir ailenin ortanca çocuğudur. Eski bir Formula 3 pilotu olan babası Hervé Leclerc'in izinden giden sporcu, rekabetçi karting yarışlarına 2005'te yedi yaşındayken başladı. Kısa sürede yeteneğini kanıtlayarak 2005, 2006 ve 2008 yıllarında Fransa PACA şampiyonalarını kazandı. 2010'da Monaco Kart Cup'ta birinciliğe ulaşan Leclerc, 2011 yılında ise CIK-FIA Akademi Kupası ve Dünya Kupası zaferleriyle uluslararası alanda dikkat çekti. Gençlik yıllarında Fransız pilot Jules Bianchi'nin rehberliğinden büyük ölçüde etkilenen Leclerc, alt serilerde hızla yükselerek 2014'te tek koltuklu yarışlara geçti. Bu disiplinli yetişme süreci ve erken yaşta kazandığı karting deneyimi, onu Formula 1'in en prestijli koltuklarından birine taşıyacak sağlam bir temel oluşturdu.",
+          statsAria: 'Kariyer İstatistikleri (2026 sezonu sonu itibarıyla)',
+          statWins: 'Galibiyet',
+          statPoles: 'Pol Pozisyonu',
+          statPodiums: 'Podyum',
+          secAchievements: 'Başarılar',
+          ach1Title: 'GP3 Series ve FIA Formula 2 Şampiyonlukları',
+          ach1Text: "Ferrari Sürücü Akademisi'ne katıldığı 2016 yılında GP3 Series şampiyonluğunu kazandı. Ertesi yıl FIA Formula 2'de 7 galibiyet, 8 pol pozisyonu ve 10 podyum elde ederek en yakın rakibinin 72 puan önünde şampiyonluğa ulaştı ve FIA Yılın Çaylağı seçildi.",
+          ach2Title: 'Belçika ve İtalya Grand Prix Zaferleri',
+          ach2Text: "Scuderia Ferrari'deki ilk sezonunda Belçika Grand Prix'sini kazanarak hem ilk Formula 1 galibiyetini elde etti hem de Formula 1'de yarış kazanan ilk Monakolu pilot oldu. Bir hafta sonra Monza'daki İtalya Grand Prix'sini de kazanması, İtalyan basınında <em>il Predestinato</em> olarak anılmasını sağladı.",
+          ach3Title: 'Formula 1 Dünya Şampiyonası İkinciliği',
+          ach3Text: "Yeni teknik kuralların yürürlüğe girdiği 2022 sezonuna Bahreyn, Avustralya ve Avusturya zaferleriyle güçlü bir başlangıç yaptı. Sezon boyunca 11 podyum toplayan Leclerc, Dünya Pilotlar Şampiyonası'nı ikinci sırada tamamladı.",
+          ach4Title: 'Tarihi Monako Grand Prix Zaferi',
+          ach4Text: "Kendi ülkesinde düzenlenen Monako Grand Prix'sini kazanarak Formula 1 Dünya Şampiyonası döneminde kazanan ilk Monakolu pilot (1931 Louis Chiron'dan 93 yıl sonra) oldu. Aynı sezon İtalya ve ABD yarışlarını da kazanarak 13 podyumla kariyer rekoruna ulaştı.",
+          ach5Tag: 'Öne Çıkan Yan Proje',
+          ach5Title: "Müzik ve Piyano Projesi: <em>Dreamers</em> EP'si",
+          ach5Text: "Yarış pistleri dışındaki en bilinen tutkularından biri olan piyanoya odaklanan Leclerc, 2023 ve 2024 yıllarında yarış hafta sonlarından esinlenen solo bestelerini yayınladı. Ardından Fransız piyanist Sofiane Pamart ile birlikte dört parçadan oluşan <em>Dreamers</em> adlı ortak EP çalışmasına imza attı.",
+          secTimeline: 'Zaman Çizelgesi',
+          tl1997: "Monako'nun Monte Carlo kentinde 16 Ekim tarihinde doğdu.",
+          tl2005: 'Rekabetçi karting yarışlarına yedi yaşındayken başladı ve ilk Fransa PACA şampiyonluğunu kazandı.',
+          tl2011: "CIK-FIA Akademi Kupası ve CIK-FIA Dünya Kupası'nı kazanarak genç yetenekler arasında öne çıktı.",
+          tl2014: 'Formula Renault serileriyle tek koltuklu yarış otomobillerine geçiş yaptı.',
+          tl2016: "Ferrari Sürücü Akademisi'ne katıldı ve GP3 Series şampiyonu oldu.",
+          tl2017: "FIA Formula 2 Şampiyonası'nı dominant bir performansla kazanarak FIA Yılın Çaylağı ödülünü aldı.",
+          tl2018: "Avustralya Grand Prix'sinde Sauber takımıyla Formula 1 kariyerine başladı ve sezonu 39 puanla 13. sırada tamamladı.",
+          tl2019: "Scuderia Ferrari'ye transfer oldu ve Belçika ile İtalya Grand Prix'lerinde ilk Formula 1 zaferlerini kazandı.",
+          tl2022: "Formula 1 Dünya Pilotlar Şampiyonası'nı ikinci sırada tamamladı.",
+          tl2024: "Monako Grand Prix'sini kazanarak Formula 1 Dünya Şampiyonası döneminde kazanan ilk Monakolu pilot (1931 Louis Chiron'dan 93 yıl sonra) oldu ve <em>Dreamers</em> EP'sini yayınladı.",
+          tl2026: "Britanya Grand Prix'sini (Silverstone) kazanarak kariyerindeki 9. Grand Prix galibiyetine ulaştı.",
+          secSources: 'Kaynakça',
+          src1: 'Formula 1 Resmi Web Sitesi — Charles Leclerc Driver Profile',
+          src2: 'Scuderia Ferrari Resmi Web Sitesi — Charles Leclerc',
+          src3: 'Charles Leclerc Resmi Web Sitesi',
+          src4: 'StatsF1 — Charles Leclerc Podiums',
+          src5: 'Sofiane Pamart Resmi Web Sitesi — Dreamers (Charles Leclerc & Sofiane Pamart)',
+          footerNote: 'İstanbul Üniversitesi — Eğitim Amaçlı Final Projesi',
+          altLogo: 'CL16 minimalist geometrik monogram logosu',
+          altHero: 'Monako sahil şeridi ve liman silüeti önünde virajı dönen stilize kırmızı Formula 1 yarış aracı illüstrasyonu',
+          altAvatar: "Kırmızı yarış tulumu giyen ve elinde kaskını tutan Charles Leclerc'in minimalist editöryel vektör portresi",
+          altAchievements: 'Solda kırmızı yarış kaskı ve damalı bayrak, ortada sıcak altın kupa silüeti, sağda piyano tuşlarından oluşan minimalist vektör illüstrasyon',
+          ariaBrand: 'Charles Leclerc Ana Sayfa',
+          ariaDesktopNav: 'Ana navigasyon',
+          ariaMobileNav: 'Mobil navigasyon',
+          ariaLang: 'Dili İngilizceye çevir',
+          ariaMenu: 'Menüyü aç veya kapat',
+          ariaThemeToDark: 'Koyu temaya geç',
+          ariaThemeToLight: 'Açık temaya geç',
+          backToTopLabel: 'Yukarı çık'
+        },
+        en: {
+          pageTitle: 'Charles Leclerc — Formula 1 Driver',
+          pageDesc: 'The career, achievements, timeline, and music projects of Monégasque Formula 1 driver Charles Leclerc.',
+          skipToContent: 'Skip to content',
+          navAbout: 'About',
+          navAchievements: 'Achievements',
+          navTimeline: 'Timeline',
+          navSources: 'Sources',
+          mobAbout: '01 / About',
+          mobAchievements: '02 / Achievements',
+          mobTimeline: '03 / Timeline',
+          mobSources: '04 / Sources',
+          heroEyebrow: '2018–Present • Formula 1 Driver',
+          heroLead: "From the narrow streets of Monaco to Formula 1's fastest circuits, Charles Leclerc is the first driver to graduate from the Scuderia Ferrari Driver Academy directly into a Ferrari race seat. Known for his sharp qualifying pace and composure under pressure, he stands among the defining drivers of the modern era.",
+          metaTeamLabel: 'Team:',
+          metaCarLabel: 'Car No:',
+          metaBirthLabel: 'Born:',
+          metaBirthValue: '16 October 1997',
+          secAbout: 'About',
+          aboutText: "Born on 16 October 1997 in Monte Carlo, Monaco, Charles Leclerc is the middle child of a family steeped in motorsport. Following in the footsteps of his father Hervé Leclerc, a former Formula 3 driver, he began competitive kart racing in 2005 at the age of seven. He quickly proved his talent, winning the French PACA championships in 2005, 2006, and 2008. After clinching the Monaco Kart Cup in 2010, Leclerc drew international attention in 2011 by winning both the CIK-FIA Academy Trophy and the CIK-FIA World Cup. Deeply influenced by the guidance of French driver Jules Bianchi during his youth, he rose rapidly through junior categories and stepped up to single-seaters in 2014. This disciplined upbringing and early karting experience laid a strong foundation for one of Formula 1's most prestigious seats.",
+          statsAria: 'Career Statistics (as of the end of the 2026 season)',
+          statWins: 'Wins',
+          statPoles: 'Pole Positions',
+          statPodiums: 'Podiums',
+          secAchievements: 'Achievements',
+          ach1Title: 'GP3 Series and FIA Formula 2 Championships',
+          ach1Text: 'After joining the Ferrari Driver Academy in 2016, Leclerc won the GP3 Series title in his rookie year. The following season he dominated FIA Formula 2 with 7 wins, 8 pole positions, and 10 podiums, finishing 72 points clear of his nearest rival and earning FIA Rookie of the Year honors.',
+          ach2Title: 'Belgian and Italian Grand Prix Victories',
+          ach2Text: 'In his debut season with Scuderia Ferrari, he won the Belgian Grand Prix to claim both his maiden Formula 1 victory and the first-ever F1 win by a Monégasque driver. Winning the Italian Grand Prix at Monza one week later earned him the nickname <em>il Predestinato</em> in the Italian press.',
+          ach3Title: 'Formula 1 World Championship Runner-Up',
+          ach3Text: 'Leclerc opened the 2022 regulation era strongly with victories in Bahrain, Australia, and Austria. Collecting 11 podiums over the course of the season, he finished runner-up in the Formula 1 World Drivers’ Championship.',
+          ach4Title: 'Historic Monaco Grand Prix Victory',
+          ach4Text: 'By winning his home race in Monaco, Leclerc became the first Monégasque driver to win in the Formula 1 World Championship era (93 years after Louis Chiron in 1931). Additional wins in Italy and the United States helped him achieve a career-best 13 podiums that season.',
+          ach5Tag: 'Featured Side Project',
+          ach5Title: 'Music and Piano Project: <em>Dreamers</em> EP',
+          ach5Text: 'Channeling his well-known passion for the piano away from the track, Leclerc released solo compositions inspired by race weekends in 2023 and 2024. He then teamed up with French pianist Sofiane Pamart to co-compose the four-track collaborative EP <em>Dreamers</em>.',
+          secTimeline: 'Timeline',
+          tl1997: 'Born on 16 October in Monte Carlo, Monaco.',
+          tl2005: 'Began competitive kart racing at the age of seven and won his first French PACA title.',
+          tl2011: 'Won both the CIK-FIA Academy Trophy and the CIK-FIA World Cup, emerging as a top junior prospect.',
+          tl2014: 'Transitioned to single-seater racing cars via the Formula Renault series.',
+          tl2016: 'Joined the Ferrari Driver Academy and won the GP3 Series championship.',
+          tl2017: 'Dominated the FIA Formula 2 Championship and was named FIA Rookie of the Year.',
+          tl2018: 'Made his Formula 1 debut at the Australian Grand Prix with Sauber, finishing 13th overall with 39 points.',
+          tl2019: 'Moved to Scuderia Ferrari and claimed his first Formula 1 victories at the Belgian and Italian Grands Prix.',
+          tl2022: "Finished runner-up in the Formula 1 World Drivers' Championship.",
+          tl2024: 'Won the Monaco Grand Prix as the first Monégasque driver in the Formula 1 World Championship era (93 years after Louis Chiron in 1931) and released the <em>Dreamers</em> EP.',
+          tl2026: 'Won the British Grand Prix at Silverstone to reach his 9th career Grand Prix victory.',
+          secSources: 'Sources',
+          src1: 'Formula 1 Official Website — Charles Leclerc Driver Profile',
+          src2: 'Scuderia Ferrari Official Website — Charles Leclerc',
+          src3: 'Charles Leclerc Official Website',
+          src4: 'StatsF1 — Charles Leclerc Podiums',
+          src5: 'Sofiane Pamart Official Website — Dreamers (Charles Leclerc & Sofiane Pamart)',
+          footerNote: 'Istanbul University — Educational Final Project',
+          altLogo: 'CL16 minimalist geometric monogram logo',
+          altHero: 'Stylized red Formula 1 race car cornering in front of the Monaco coastline and harbor silhouette',
+          altAvatar: 'Minimalist editorial vector portrait of Charles Leclerc wearing a red racing suit and holding his helmet',
+          altAchievements: 'Minimalist vector illustration with a red racing helmet and checkered flag on the left, a warm gold trophy in the center, and piano keys on the right',
+          ariaBrand: 'Charles Leclerc Home',
+          ariaDesktopNav: 'Primary navigation',
+          ariaMobileNav: 'Mobile navigation',
+          ariaLang: 'Switch language to Turkish',
+          ariaMenu: 'Toggle navigation menu',
+          ariaThemeToDark: 'Switch to dark theme',
+          ariaThemeToLight: 'Switch to light theme',
+          backToTopLabel: 'Back to top'
+        }
+      };
+
+      let currentLang = localStorage.getItem('cl16-lang') === 'en' ? 'en' : 'tr';
+
+      // 1. Açık / Koyu Tema Yönetimi
+      const savedTheme = localStorage.getItem('cl16-theme');
+      const initialTheme = savedTheme === 'dark' ? 'dark' : 'light';
+      applyTheme(initialTheme);
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeIcon.innerHTML = theme === 'dark' ? '&#9728;' : '&#9790;';
+        const t = I18N[currentLang];
+        themeToggle.setAttribute('aria-label', theme === 'dark' ? t.ariaThemeToLight : t.ariaThemeToDark);
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('cl16-theme', next);
+        applyTheme(next);
+      });
+
+      // 2. Dil Geçiş Yönetimi (TR / EN)
+      function applyLang(lang) {
+        currentLang = lang === 'en' ? 'en' : 'tr';
+        const t = I18N[currentLang];
+
+        root.setAttribute('lang', currentLang);
+        document.title = t.pageTitle;
+        if (metaDesc) metaDesc.setAttribute('content', t.pageDesc);
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (Object.prototype.hasOwnProperty.call(t, key)) {
+            el.textContent = t[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (Object.prototype.hasOwnProperty.call(t, key)) {
+            el.innerHTML = t[key];
+          }
+        });
+
+        document.querySelectorAll('[data-lang-opt]').forEach((opt) => {
+          opt.classList.toggle('active', opt.getAttribute('data-lang-opt') === currentLang);
+        });
+
+        document.getElementById('logoImg').setAttribute('alt', t.altLogo);
+        document.getElementById('heroImg').setAttribute('alt', t.altHero);
+        document.getElementById('avatarImg').setAttribute('alt', t.altAvatar);
+        document.getElementById('achievementsImg').setAttribute('alt', t.altAchievements);
+        document.getElementById('brandLink').setAttribute('aria-label', t.ariaBrand);
+        document.getElementById('desktopNav').setAttribute('aria-label', t.ariaDesktopNav);
+        mobileMenu.setAttribute('aria-label', t.ariaMobileNav);
+        statsGrid.setAttribute('aria-label', t.statsAria);
+        langToggle.setAttribute('aria-label', t.ariaLang);
+        menuToggle.setAttribute('aria-label', t.ariaMenu);
+        backToTop.setAttribute('aria-label', t.backToTopLabel);
+        backToTop.setAttribute('title', t.backToTopLabel);
+
+        applyTheme(root.getAttribute('data-theme'));
+        localStorage.setItem('cl16-lang', currentLang);
+      }
+
+      applyLang(currentLang);
+
+      langToggle.addEventListener('click', () => {
+        applyLang(currentLang === 'tr' ? 'en' : 'tr');
+      });
+
+      // 3. Mobil Menü Aç / Kapa (Escape ve Dışarı Tıklama ile Kapanma + Odak Dönüşü)
+      function closeMobileMenu(restoreFocus) {
+        if (!mobileMenu.classList.contains('open')) return;
+        mobileMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) {
+          menuToggle.focus();
+        }
+      }
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          closeMobileMenu(false);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+          closeMobileMenu(true);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileMenu.classList.contains('open')) return;
+        if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+          closeMobileMenu(true);
+        }
+      });
+
+      // 4. Okuma İlerleme Çubuğu & Yukarı Çık Düğmesi
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        scrollProgress.style.width = progress + '%';
+        backToTop.classList.toggle('visible', scrollTop > 360);
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      });
+
+      // 5. İstatistik Sayaç Animasyonu (prefers-reduced-motion uyumlu)
+      let statsAnimated = false;
+
+      function animateStats() {
+        if (statsAnimated) return;
+        statsAnimated = true;
+
+        if (reducedMotion.matches) {
+          statNumbers.forEach((el) => {
+            el.textContent = el.getAttribute('data-target');
+          });
+          return;
+        }
+
+        const duration = 900;
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+
+          statNumbers.forEach((el) => {
+            const target = Number(el.getAttribute('data-target'));
+            el.textContent = String(Math.round(target * eased));
+          });
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            statNumbers.forEach((el) => {
+              el.textContent = el.getAttribute('data-target');
+            });
+          }
+        }
+
+        statNumbers.forEach((el) => {
+          el.textContent = '0';
+        });
+        requestAnimationFrame(step);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const statsObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateStats();
+                statsObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+        statsObserver.observe(statsGrid);
+      } else {
+        animateStats();
+      }
+
+      // 6. Aktif Bölüm Vurgusu & Kaydırırken Görünme
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-40% 0px -50% 0px' }
+      );
+
+      sections.forEach((section) => sectionObserver.observe(section));
+    })();
+  </script>
+</body>
+</html>
